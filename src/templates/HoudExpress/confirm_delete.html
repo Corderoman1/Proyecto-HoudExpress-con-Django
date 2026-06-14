@@ -1,0 +1,15 @@
+{% extends "houdExpress/base.html" %}
+{% block content %}
+<section class="registroDeGuias">
+
+    <div class="container">
+        <h1 class="pageTitle">Estas seguro que quieres eliminar la guia {{guia_id|stringformat:"010d"}} ?</h1>
+        <form method="POST" action=".">
+            {% csrf_token %}
+            <button type="submit" class="btn-normal">Eliminar</button>
+            <a href="{% url 'home' %}" class="btn-normal">Cancelar</a>
+        </form>
+    </div>
+    
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "houdExpress/base.html" %}
+
+{% block content %}
+<section class="registroDeGuias">
+
+    <div class="container">
+        <h1 class="pageTitle">Editar Guía {{ guia_id|stringformat:"010d" }}</h1>
+        <form method="POST" action=".">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-normal">Guardar cambios</button>
+            <a href="{% url 'home' %}" class="btn-normal">Cancelar</a>
+        </form>
+    </div>
+    
+</section>
+{% endblock %}

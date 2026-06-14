@@ -1,0 +1,26 @@
+{% extends "houdExpress/base.html" %}
+{% block content %}
+<section class="registroDeGuias ">
+
+    <div class="container">
+        <h1 class="pageTitle">Historial de la Guía {{ guia.pk|stringformat:"010d" }}</h1>
+        <table class="table">
+            <thead class="table__thead" >
+                <tr class="table__trthead">
+                    <th class="table__thead">Fecha del cambio</th>
+                    <th class="table__thead">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in historial %}
+                <tr class="table__tr">
+                    <td class="table__tbodyTd">{{ entry.fecha_cambio }}</td>
+                    <td class="table__tbodyTd">{{ entry.get_estado_display }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{% url 'home' %}" class="btn-normal">Volver al inicio</a>
+    </div>
+</section>
+{% endblock %}

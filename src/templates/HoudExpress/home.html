@@ -1,0 +1,88 @@
+{% extends "houdExpress/base.html" %}
+{% load static %}
+
+{% block content %}
+        <section class="registroDeGuias registroDeGuias--night" id="registroDeGuias">
+            <div class="container">
+                <h2 class="registroDeGuias__title">Registro de guias</h2>
+                <div class="registroDeGuias__flex">
+                    <form method="post" class="registroDeGuias__form">
+                        {% csrf_token %}
+                        {% for field in form %}
+                            <p>
+                                <label for="{{ field.id_for_label }}" class="registroDeGuias__label">{{ field.label }}</label>
+                                {{ field }}
+                            </p>
+                        {% endfor %}
+                        <button type="submit" class="registroDeGuias__inputSubmit btn-normal">Crear Guia</button>
+                    </form>
+                    <img src="{% static 'houdExpress/img/form.png' %}" alt="" class="registroDeGuias__img">
+                </div>
+            </div>
+            <!-- <img src="img/bg-form.jpg" alt="" class="registroDeGuias__img"> -->
+        </section>
+
+
+    <section class="generalStatus" id="Estado General">
+        <div class="container">
+            <div class="generalStatus__flex">
+                <article class="generalStatus__cart">
+                    <h2 class="generalStatus__cartTitle">Guías activas:</h2>
+                    <p class="generalStatus__cartNumber">{{ activas }}</p>
+                </article>
+                <article class="generalStatus__cart">
+                    <h2 class="generalStatus__cartTitle">Guías en tránsito:</h2>
+                    <p class="generalStatus__cartNumber">{{ en_transito }}</p>
+                </article>
+                <article class="generalStatus__cart">
+                    <h2 class="generalStatus__cartTitle">Guías entregadas:</h2>
+                    <p class="generalStatus__cartNumber">{{ entregadas }}</p>
+                </article>
+            </div>
+        </div>
+    </section>
+    {% if total.count > 0 %}
+        <section class="tableGuides">
+            <div class="container">
+                <table class="table">
+                    <thead class="table__thead">
+                        <tr class="table__trthead">
+                            <th class="table__thead">Número de guía</th>
+                            <th class="table__thead">Origen</th>
+                            <th class="table__thead">Destino</th>
+                            <th class="table__thead">Destinatario</th>
+                            <th class="table__thead">Fecha de la última actualización</th>
+                            <th class="table__thead">Estado actual</th>
+                            <th class="table__thead">Historial</th>
+                            <th class="table__thead">Eliminar</th>
+                            <th class="table__thead">Editar</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table__tbody">
+                        {% for guia in total %}
+                            <tr class="table__tr">
+                                <td class="table__tbodyTd">{{ guia.pk|stringformat:"010d" }}</td>
+                                <td class="table__tbodyTd">{{ guia.origen }}</td>
+                                <td class="table__tbodyTd">{{ guia.destino }}</td>
+                                <td class="table__tbodyTd">{{ guia.destinatario }}</td>
+                                <td class="table__tbodyTd">{{ guia.fecha_creacion }}</td>
+                                <td class="table__tbodyTd">{{ guia.get_estado_inicial_display }}</td>
+                                <td class="table__tbodyTd"><a href="{% url 'guia_historial' guia.pk %}">
+                                    <i class="table__tbodyTdDelete"><img src="{% static 'houdExpress/img/history.svg' %}" id="1234567890"></i>
+                                </a></td>
+                                <td class="table__tbodyTd"><a href="{% url 'delete_guia' guia.pk %}">
+                                    <i class="table__tbodyTdDelete"><img src="{% static 'houdExpress/img/trash.svg' %}" id="1234567890"></i>
+                                </a></td>
+                                <td class="table__tbodyTd"><a href="{% url 'edit_guia' guia.pk %}">
+                                    <i class="table__tbodyTdDelete"><img src="{% static 'houdExpress/img/edit.svg' %}" id="1234567890"></i>
+                                </a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}  

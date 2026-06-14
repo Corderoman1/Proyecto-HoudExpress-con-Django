@@ -13,3 +13,4 @@ def home(request):
     }
 
     return render(request, "pages/home.html", context)
+

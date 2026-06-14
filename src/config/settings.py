@@ -35,6 +35,7 @@ ALLOWED_HOSTS = list(map(str.strip, allowed_hosts.split(",")))
 # Application definitions
 INSTALLED_APPS = [
     "pages.apps.PagesConfig",
+    "HoudExpress.apps.HoudexpressConfig",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
